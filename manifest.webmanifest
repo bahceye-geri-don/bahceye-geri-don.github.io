@@ -1,0 +1,16 @@
+{
+  "name": "Bahçeye Geri Dön: Geleneksel Çocuk Oyunları",
+  "short_name": "Bahçeye Geri Dön",
+  "description": "Aile büyüklerinden derlenen geleneksel çocuk oyunları. TÜBİTAK 2204-A Lise Öğrencileri Araştırma Projesi.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#22262d",
+  "theme_color": "#22262d",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
