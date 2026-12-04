@@ -1,16 +1,146 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Aile büyüklerinden derlenen, unutulmaya yüz tutan geleneksel çocuk oyunları: kurallar, yöreler, tekerlemeler ve anlatanların sözleri. TÜBİTAK 2204-A Lise Öğrencileri Araştırma Projesi.">
+<meta name="theme-color" content="#22262d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>Bahçeye Geri Dön</title>
-<meta name="description" content="Aile büyüklerimizin çocukken oynadığı, unutulmaya yüz tutan geleneksel oyunlar. TÜBİTAK 2204-A projesi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<style>
+[hidden]{display:none!important}
+img{max-width:100%}
+/* VOICE everyday, for teenagers, teachers and families: warm but tidy, like a well-made museum or library app
+   IDEA a schoolyard where every game is a chalk drawing on the asphalt; each game card carries its own illustrated object
+   PICTURE the asphalt band drawn with the same illustrated objects in chalk colours, each labelled like a chalk caption
+   COLOUR asphalt #22262d, chalk #f4f1e8, chalk yellow #ffd23f; region colours: Karadeniz blue, İç Anadolu clay, Ege green, Yörük purple
+   TYPE Rubik display + Nunito Sans text
+   LAYOUT laptop: title and figures left, scene right, sticky filter bar, 4-column illustrated cards; phone: title, scene, filters, one column */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#14161a);--ink:light-dark(#1b1e24,#eef0f3);--soft:light-dark(#5a6170,#a8afbb);--line:light-dark(#e4e6eb,#2b2f37);--card:light-dark(#ffffff,#1c1f25);--tint:light-dark(#f4f5f7,#23272e);
+--asphalt:#22262d;--chalk:#f4f1e8;--yellow:#ffd23f}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+.k{--c:light-dark(#1d64d0,#6ea8ff);--d:light-dark(#0f3f8c,#cfe0ff);--l:light-dark(#b9d2f6,#2c4f86);--t:light-dark(#eef4fd,#18233a)}
+.i{--c:light-dark(#c4502e,#f0906f);--d:light-dark(#7d2b14,#ffd9cc);--l:light-dark(#f3c3b2,#7a3a26);--t:light-dark(#fcf1ec,#33211b)}
+.e{--c:light-dark(#0c8f5f,#4fd39d);--d:light-dark(#05553a,#c9f4e2);--l:light-dark(#aee3cd,#1f6b4f);--t:light-dark(#ebf7f2,#142e26)}
+.y{--c:light-dark(#7c43c8,#b99bff);--d:light-dark(#4a2185,#e8dcff);--l:light-dark(#d4c0f2,#53388a);--t:light-dark(#f4effc,#261e3a)}
+.ill .a{fill:var(--c)}.ill .b{fill:var(--l)}.ill .d{fill:var(--d)}.ill .w{fill:var(--card)}.ill .g{fill:var(--d);opacity:.14}
+.ill .s{fill:none;stroke:var(--d);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ill .sl{fill:none;stroke:var(--c);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:3 5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,"Nunito Sans",sans-serif;line-height:1.08;letter-spacing:-.015em;margin:0;font-weight:700}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.hero{background:var(--asphalt);color:var(--chalk);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 32px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:end}
+.prog{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:#22262d;font-weight:800;font-size:14px;padding:5px 12px 5px 8px;border-radius:999px}
+.prog svg{width:18px;height:18px}
+.hero h1{font-size:clamp(44px,6vw,70px);margin:16px 0 12px}
+.hero p{margin:0 0 22px;max-width:33em;color:#d8d5cb;font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(3,max-content);gap:10px 36px;margin:0 0 30px}
+.stats b{display:block;font:700 34px/1 Rubik,sans-serif;color:var(--yellow)}
+.stats span{font-size:14px;color:#c9c6bc}
+.scene{position:relative;height:310px}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.scene .ill{--c:var(--chalk);--l:rgba(244,241,232,.28);--d:var(--chalk);--card:var(--asphalt)}
+.scene .ill.yel{--c:var(--yellow);--l:rgba(255,210,63,.3);--d:#fff1b8}
+.scene .ill.pin{--c:#ff9ab8;--l:rgba(255,154,184,.3);--d:#ffd6e3}
+.scene .ill.blu{--c:#8fd3ff;--l:rgba(143,211,255,.3);--d:#d6f0ff}
+.tools{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-block:12px}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:7px;font:700 14px "Nunito Sans",sans-serif;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.chip:hover{border-color:var(--soft)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.search{flex:1 1 220px;position:relative}
+.search svg{position:absolute;left:12px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--soft)}
+.search input{width:100%;font:16px "Nunito Sans",sans-serif;padding:9px 14px 9px 38px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
+.search input:focus,.chip:focus-visible,.card:focus-visible,.x:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+main{padding-block:26px 56px}
+.count{color:var(--soft);font-size:15px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:18px}
+.card{text-align:left;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:0;overflow:hidden;cursor:pointer;color:var(--ink);font:inherit;transition:transform .18s,box-shadow .18s,border-color .18s}
+.card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 45%,var(--line));box-shadow:0 10px 24px -14px color-mix(in srgb,var(--c) 60%,transparent)}
+.art{position:relative;height:138px;background:var(--t);display:grid;place-items:center;background-image:radial-gradient(color-mix(in srgb,var(--c) 18%,transparent) 1.2px,transparent 1.3px);background-size:14px 14px}
+.art svg{width:112px;height:112px}
+.art .tur{position:absolute;top:12px;left:12px;font-size:12px;font-weight:800;background:var(--card);color:var(--d);padding:3px 10px;border-radius:999px}
+.art .tur.src{left:auto;right:12px;background:var(--d);color:var(--card)}
+.cb{display:flex;flex-direction:column;gap:8px;padding:16px 18px 16px;flex:1}
+.card h3{font-size:22px}
+.card p{margin:0;color:var(--soft);font-size:15px;line-height:1.45}
+.foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:13px;font-weight:700;color:var(--soft)}
+.foot span{display:inline-flex;align-items:center;gap:6px}
+.foot svg{width:16px;height:16px}
+.foot .rg{color:var(--c)}
+.empty{padding:40px 0;color:var(--soft);text-align:center}
+.others{margin-top:44px;border-top:1px solid var(--line);padding-top:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px 32px}
+.others h2{font-size:26px;margin-bottom:6px}
+.others p{color:var(--soft);margin:0}
+.olist{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.olist span{border:1px dashed var(--line);border-radius:12px;padding:8px 12px;font-size:15px;font-weight:600}
+.olist small{color:var(--soft);font-weight:400}
+footer{background:var(--asphalt);color:#d8d5cb;padding-block:36px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;font-size:15px}
+footer h2{color:var(--chalk);font-size:24px;margin-bottom:10px}
+footer p{margin:0 0 8px}
+.ppl{display:grid;gap:6px}
+.ppl div{display:flex;gap:10px;align-items:baseline}
+.ppl b{font:600 13px Rubik,sans-serif;background:var(--yellow);color:#22262d;border-radius:6px;padding:1px 7px}
+dialog{border:0;padding:0;border-radius:24px;width:min(780px,calc(100vw - 24px));max-height:calc(100dvh - 32px);background:var(--card);color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(18,20,24,.62)}
+.dh{position:relative;display:grid;grid-template-columns:150px minmax(0,1fr);align-items:end;gap:18px;padding:22px 22px 20px;background:var(--t);background-image:radial-gradient(color-mix(in srgb,var(--c) 18%,transparent) 1.2px,transparent 1.3px);background-size:14px 14px}
+.dh .ill{width:150px;height:150px}
+.dh .sub{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.pill{font-size:13px;font-weight:800;border-radius:999px;padding:3px 10px;background:var(--card);color:var(--d)}
+.dh h2{font-size:clamp(30px,4.4vw,42px)}
+.dh .alt{color:var(--soft);font-weight:600;margin-top:4px}
+.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.x svg{width:20px;height:20px}
+.db{padding:18px 22px 26px}
+.lead{font-size:17px;margin:0}
+.anote{color:var(--soft);font-size:14px;margin:6px 0 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:16px 0 4px}
+.facts div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start;background:var(--tint);border-radius:14px;padding:12px}
+.facts i{width:36px;height:36px;border-radius:10px;background:var(--card);color:var(--c);display:grid;place-items:center}
+.facts i svg{width:20px;height:20px}
+.facts b{display:block;font-size:13px;color:var(--soft)}
+.db h3{font-size:20px;margin:24px 0 10px}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:4px 0 12px 46px;min-height:36px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:10px;background:var(--c);color:#fff;font:600 16px/32px Rubik,sans-serif;text-align:center}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:15px;top:36px;bottom:2px;width:2px;background:var(--l)}
+.box{border-radius:16px;padding:14px 16px;margin:12px 0}
+.rhyme{background:var(--asphalt);color:var(--chalk);font:500 19px/1.5 Rubik,sans-serif}
+.rhyme b{display:block;font:800 13px "Nunito Sans",sans-serif;color:var(--yellow);margin-bottom:4px}
+blockquote{margin:0}
+.quote{position:relative;background:var(--tint);padding-left:52px;font-size:16px}
+.quote svg{position:absolute;left:16px;top:14px;width:22px;height:22px;color:var(--c)}
+.quote cite{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--soft);margin-top:6px}
+.inf{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px}
+.inf svg{width:22px;height:22px;margin-top:2px}
+.inf b{display:block;font-size:14px}
+.note{background:color-mix(in srgb,var(--yellow) 20%,var(--card))}
+.note svg{color:#b58900}
+.meb{border:1px solid var(--line)}
+.meb svg{color:var(--c)}
+.rel{margin:4px 0 0}
+.who{display:flex;flex-wrap:wrap;gap:8px}
+.who span{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:7px 11px;font-size:14px}
+.who b{font:600 13px Rubik,sans-serif;background:var(--l);color:var(--d);border-radius:6px;padding:1px 7px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{height:230px}.others{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero h1{font-size:46px}.stats{gap:10px 22px}.stats b{font-size:28px}.grid{grid-template-columns:minmax(0,1fr)}.dh{grid-template-columns:96px minmax(0,1fr);padding:16px}.dh .ill{width:96px;height:96px}.db{padding:14px 16px 22px}.tools .seg{overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px;width:100%}.chip{white-space:nowrap;flex:none}.scene{height:190px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
 </head>
 <body>
+
 <header class="hero band">
   <div class="wrap">
     <div>
@@ -62,6 +192,279 @@
 
 <dialog id="dlg" aria-labelledby="dtitle"><div id="dbody"></div></dialog>
 
-<script src="js/script.js"></script>
+<script>
+{
+const R={k:{ad:"Karadeniz"},i:{ad:"İç Anadolu"},e:{ad:"Ege"},y:{ad:"Yörük kültürü"}};
+const P={K1:"58 yaş · Trabzon",K2:"64 yaş · Trabzon (Şalpazarı, Beşikdüzü)",K3:"76 yaş · Nevşehir",K4:"53 yaş · Nevşehir merkez",K5:"61 yaş · Aydın, Karacasu",K6:"63 yaş · Aydın, Germencik",K7:"63 yaş · Kayseri (köy), Yörük",K8:"68 yaş · Kayseri"};
+const PL={K1:"Trabzon",K2:"Trabzon",K3:"Nevşehir",K4:"Nevşehir",K5:"Aydın",K6:"Aydın",K7:"Kayseri",K8:"Kayseri"};
+const PR={K1:"k",K2:"k",K3:"i",K4:"i",K5:"e",K6:"e",K7:"y",K8:"i"};
+const HY="Yeşilyurt Hasan Yaldır İlkokulu (Altunhisar, Niğde) tarafından okul sitesinde yayımlanan “Aç Kapıyı Bezirgân Başı” oyun tanıtımı";
+const MEB="MEB'in Yüz Yüze 100 Çocuk Oyunu kitabı";
+const G=[
+{id:"levis",ad:"Leviş",diger:"Kale",tur:"Takım",r:"y",ic:"stand",kisa:"Karşılıklı dikilen yassı taşları uzaktan taşla yıkmaya çalışan iki takımın nişancılık oyunu.",
+ kim:["K7"],oyuncu:"İki takım, beşer kişi",malz:"Her taraf için üç yassı taş; atmak için avuç dolusu taşlar",alan:"İki kale arası 25–30 m, taşların arası 1 m",
+ adim:["Her iki tarafa üçer yassı taş dikine dikilir. Taşların arası birer metredir; bunlar takımların kaleleridir.","Kura çekilir. Kura kime çıkarsa ilk atış hakkı onundur.","Oyuncular yaklaşık 25 metre öteden avucu dolduracak büyüklükte bir taşı karşı kaleye atar. Herkes bir taş atar.","Bir taşı yıkan oyuncu bir taş daha atma hakkı kazanır. İkinci taşı da yıkarsa üçüncü taşa iki atış hakkı daha olur.","Vuramayan oyuncu kenara çekilir, sıra takım arkadaşına geçer."],
+ bitis:"Üç taşı önce yıkan takım kazanır. Kazananlar kaybedenlerin sırtına biner ve kaybeden takım onları öbür kaleye taşır; böylece taraflar yer değiştirir. Yeni oyuna kazanan takım başlar.",
+ soz:[["He, Yörüklere özgü. O da nişancılık da şey yapar yani, taş atmada nişancılık.","K7"],["Kol sporu. Kol sporu, atıcılık.","K7"]],
+ kazanc:"Anlatana göre oyun atıcılık ve nişancılık kazandırır; bir tür “kol sporu”dur.",
+ not:"Okulda taş yerine kum torbası ve plastik huni kullanılabilir. Sırtta taşıma yerine takımlar koşarak yer değiştirebilir.",
+ meb:MEB+"ndaki “Kale” oyununa benzer. Kitapta her kale altı taştan oluşur ve düşen taş sayısı kadar puan alınır. Leviş’te ise üç tek yassı taş dikilir, taşı yıkan yeni atış hakkı kazanır ve kaybeden takım kazananları sırtında taşır."},
+{id:"dalya",ad:"Dalya",tur:"Takım",r:"i",ic:"shards",kisa:"Testi kırıklarından kurulan kuleyi topla deviren ve yeniden dizen iki takımın oyunu.",
+ kim:["K4"],oyuncu:"İki takım",malz:"Avanos testilerinin kırıkları, tebeşir, top",alan:"“Mele” denen daire; atış çizgisi yaklaşık 6 m uzakta",
+ adim:["Yere tebeşirle yuvarlak bir daire çizilir. Bu daireye “mele” denir.","Testi kırıkları melenin içine üst üste dizilir.","Yaklaşık 6 metre uzağa bir çizgi çizilir. Atış yapan takım bu çizginin arkasından topu yuvarlayarak kırıkları devirmeye çalışır.","Kırıklar devrilince melenin başında bekleyen takım onları yeniden dizmeye çalışır, diğer takım ise yeniden yıkmaya çalışır."],
+ soz:[["Bizim burada çanaklar var bilirsin, o Avanos’un testilerinden, onların kırıklarını","K4"],["Takım oyunu, takım ruhu kazanma ve kaybetme duygularını öğrendik iş birliği","K4"]],
+ kazanc:"Anlatana göre bu oyunlar takım ruhu, kazanma ve kaybetme duygusu ile iş birliği kazandırır.",
+ meb:MEB+"nda “Tombik” adıyla yer alan oyuna benzer; kitap bu oyunun “dalya” adıyla da bilindiğini belirtir. Testi kırıkları ve “mele” adı bu anlatımın yerel ayrıntılarıdır.",bak:"dokuzkule"},
+{id:"dokuzkule",ad:"Dokuz Kule",tur:"Takım",r:"e",ic:"tower",kisa:"Dokuz taştan kule yıkılır; öbür takım topla vurulmadan kuleyi yeniden dikmek zorundadır.",
+ kim:["K5"],oyuncu:"İki takım; oyuncu sayısı sınırsız",malz:"Sokaktan toplanmış 9 taş, top ya da topa benzer bir cisim",
+ adim:["Sokaktan toplanan dokuz taş üst üste konarak bir kule yapılır.","Takımlardan biri topla ya da topa benzer bir cisimle kuleye atış yapar.","Kuleyi yıkan takım kaçar.","Öbür takım, topla vurulmadan kulenin yerine gelip dokuz taşı yeniden dikmek zorundadır."],
+ tek:"Anlatan, oyuna başlarken söylenen bir sayışma olup olmadığını hatırlamıyor.",
+ soz:[["Yani takımlardan biri o kuleleri yıkıyor, öbür takım kulenin yerine gelip o 9 tane kuleyi dikmek zorunda ama topla vurulmadan.","K5"]],
+ kazanc:"Anlatana göre bu oyunlarla grup kurup oynamayı, sorumluluk almayı, sosyalleşmeyi ve uzlaşmayı öğrenmişler.",
+ meb:MEB+"ndaki “Tombik” oyununa benzer; o oyun da dokuz taş ve topla oynanır.",bak:"dalya"},
+{id:"istop",ad:"Takma İsimli İstop",tur:"Grup",r:"e",ic:"istop",kisa:"Bildiğimiz istop, ama gerçek isimler yerine önceden seçilen takma adlarla oynanır.",
+ kim:["K6","K5"],oyuncu:"Grup",malz:"Top",
+ adim:["Oyuna başlamadan önce her oyuncu arkadaşlarıyla anlaşarak kendine bir takma ad seçer.","Top havaya atılırken oyuncunun gerçek adı değil, takma adı söylenir.","Takma ad söylendiğinde kabul edilir; gerçek ad söylenirse geçerli sayılmaz."],
+ soz:[["burada istopta isimlerimizi söylemezdik, herkesin bir takma ismi olurdu; onu söylersek ancak kabul edilebilirdi.","K6"]],
+ meb:MEB+"nda “İstop” oyunu gerçek isim ya da renk söylenerek oynanır. Takma isimle oynanan bu varyant kitapta yer almıyor. İstobun genel kuralları için bu kitaba bakılabilir."},
+{id:"civi",ad:"Çivi Oyunu",tur:"Takım",r:"e",ic:"nail",kisa:"Toprağa batırılan çivilerle rakibin yolunu kapatan iki takımlı bir strateji oyunu.",
+ kim:["K6"],oyuncu:"Karşılıklı iki takım",malz:"Büyük çiviler, yumuşak toprak",alan:"Kışın ya da baharda, toprak yumuşakken",
+ adim:["Karşılıklı iki takım kurulur.","Oyuncular uzaktan çivileri yumuşak toprağa batırmaya çalışır.","Batırılan çivilerle çizgiler oluşturularak rakibin gideceği yol kapatılır ve hareket alanı daraltılır. Rakip bu çizgiyi atlayamaz."],
+ bitis:"Sonunda bir oyuncunun yolu tıkanır ve çizgilerin arasında hapsolur.",
+ soz:[["Hem onu yapmak zorundasın hem de rakibin önünü kesmek zorundasın.","K6"],["O birazcık strateji oyunu.","K6"]],
+ kazanc:"Anlatana göre maharet ve strateji gerektirir: “Ben ne yaparsam arkadaşımın yolunu keserim?”",
+ not:"Okulda çivi yerine ucu sivri olmayan kazıklar ya da işaret çubukları kullanılmalıdır.",bak:"mih"},
+{id:"kapak",ad:"Gazoz Kapağı",tur:"Takım",r:"e",ic:"caps",kisa:"Dairedeki gazoz kapaklarını yerden kaydırılan kayrak taşıyla dışarı çıkarma oyunu.",
+ kim:["K6"],oyuncu:"İki takım",malz:"Gazoz kapakları, kayrak taşı (dere kenarında bulunan yassı, pürüzsüz taş)",
+ adim:["Gazoz kapakları bir dairenin içine belli bir sayıda dizilir.","Uzakta bir çizgi çizilir. Oyuncu ayağını çizgiye koyar ve kayrak taşını yerden kaydırarak daireye fırlatır.","Taşın daireden çıkardığı kapakları oyuncu alır.","Taş dairenin içinde kalırsa oyuncu yanar ve kapak alamaz."],
+ soz:[["böyle kahvelerin önünden gazoz kapakları toplardık.","K6"]],
+ kazanc:"Anlatanın yöresinde yenmek yerine “ütmek” denir: “Ben seni üttüm.”"},
+{id:"atlama",ad:"Ayak ve Karış Atlama",tur:"Grup",r:"e",ic:"jump",kisa:"Oturan iki oyuncunun ayak ve karışlarıyla yükselen engelin üzerinden atlama oyunu.",ad_not:"Anlatan oyunun adını hatırlamıyor; bu ad, oyunu tanıtmak için proje ekibi tarafından verilmiştir.",
+ kim:["K6"],oyuncu:"İki kişi oturur, diğerleri atlar; kızlar ve erkekler birlikte",malz:"Malzeme gerekmez",
+ adim:["İki oyuncu yere oturur ve ayaklarını birbirine değdirir.","Diğer oyuncular sırayla bunun üzerinden atlar.","Oturanlar karışlarını üst üste koyarak engeli yükseltir; engel iki parmak, üç parmak, dört parmak diye yukarı çıkar.","Atlarken ele ya da parmağa dokunan kaybeder ve oturanlardan biriyle yer değiştirir."],
+ soz:[["burada en atletik çocuk en popüler çocuktu mesela.","K6"]],
+ meb:MEB+"ndaki “Ayak Ayak Üstüne” oyununa benzer."},
+{id:"esek",ad:"Eşek Çöktü",tur:"Takım",r:"i",ic:"line",kisa:"Bir takım sırt sırta dizilir, öbür takım sırayla üzerlerine atlar.",
+ kim:["K4"],oyuncu:"İki takım ve bir ebe; en az 4, 8–10 kişiye kadar",malz:"Bir duvar",
+ adim:["Ebe sırtını duvara yaslar.","“Yatan takım”ın ilk oyuncusu ebeye dayanarak destek alır.","Diğer oyuncular başlarını öndeki oyuncunun bacaklarının arasına sokar ve elleriyle onun dizlerini tutar.","Öbür takımın oyuncuları sırayla yatan oyuncuların üzerine atlar."],
+ tek:"Oyunun bir tekerlemesi var; anlatan görüşme sırasında hatırlayamadı.",
+ soz:[["Valla orada işte ikna kabiliyeti ortaya çıkardı.","K4"]],
+ kazanc:"Anlatana göre anlaşmazlıklar hakem olmadan, ikna ederek ya da grubun büyüklerinin sözüyle çözülürdü.",
+ not:"Sırta atlama içerdiği için okulda oynatılmadan önce beden eğitimi öğretmeninin değerlendirmesi gerekir."},
+{id:"yakan",ad:"Yakan Top",tur:"Takım",r:"e",ic:"court",kisa:"İkiye bölünmüş alanda iki takımın topla oynadığı, bugün de yaşayan bir oyun.",
+ kim:["K6"],oyuncu:"İki takım",malz:"Top",alan:"Sokakta çizilip ikiye bölünen bir alan",
+ adim:["Sokakta bir alan çizilir ve ikiye bölünür.","İki takım halinde, o gün ele geçen toplarla oynanır."],
+ soz:[["Türkiye'nin belki her yerinde oynanan bir yakan top oyunu vardı ikili takım halinde","K6"],["Valla bilyeyi hala çocuklar oynuyor, yakan topu oynuyorlar","K6"]],
+ meb:MEB+"nda “Yakan Top” adıyla yer alır."},
+{id:"celik",ad:"Çelik Çomak",tur:"İkili",r:"k",rs:["k","i","e"],ic:"stick",kisa:"Sopayla vurulan küçük tahta parçasını havada yakalamaya ya da taşa yaklaştırmaya dayalı bir oyun.",
+ kim:["K2","K1","K3","K6"],oyuncu:"2 kişi ideal; 3–4 kişiyle de oynanır",malz:"Değnek (çomak), parmak kalınlığında küçük bir odun parçası (çelik), bir taş",
+ adim:["Bir taşın başına küçük odun parçası (çelik) dik olarak konur.","Oyuncu sopayla çeliğe vurup onu olabildiğince uzağa atar.","Karşıdaki rakip çeliği ceketiyle ya da kazağıyla havada yakalarsa oyun biter.","Yakalayamazsa, çeliği düştüğü yerden sopayla sektirip havada vurarak taşa yaklaştırmaya çalışır. Vuran oyuncu da sopasıyla onu uzaklaştırmaya çalışır.","Çelik taşa bir değnek boyu yaklaştırılırsa vuran oyuncu kaybeder ve taraflar yer değiştirir."],
+ bitis:"Çeliğin ne kadar uzağa gittiği ve kaç adım tuttuğu puanlanır.",
+ tek:"Bu oyunun tekerlemesi yok.",
+ soz:[["Ya buradaki bu oyunun temel amacı pratiklik ve şeydir hızdır.","K2"],["Sonradan bu anneler babalar tarafından yasaklandı.","K6"]],
+ kazanc:"Anlatana göre hız ve çeviklik kazandırır.",
+ not:"Anlatanlar çeliğin göze ve yüze çarpma tehlikesine dikkat çekiyor. Bu nedenle okulda oynatılmaz, yöre geleneği olarak tanıtılır."},
+{id:"ebildek",ad:"El El Ebildek",tur:"Grup",r:"e",ic:"hands",kisa:"Tekerlemeyle sayışılan, akşamları evde oynanan bir el oyunu.",
+ kim:["K6"],oyuncu:"Sınırsız",malz:"Malzeme gerekmez",alan:"Akşamları evde",
+ adim:["Oyuncular ellerini kapatır ve tekerlemeyle sayışılır. Parmağın durduğu el ters çevrilir.","Sayışma bitince kaybeden kişi ya da takım eğilir.","Diğerleri yumruklarını onun sırtında üst üste koyar ve sorar: “Yumruk yumruk kimin üstünde?”","Bilemezse “İğne mi, iplik mi?” ya da “Davul mu, zurna mı?” diye sorulur. “İğne iplik” derse sırtına yavaşça, “davul zurna” derse biraz daha hızlı vurulur."],
+ tek:"El el ebildek, elden çıkan dobildek, dobildeğin yarısı, yağlı koyun derisi, adem budem, çek şunu şuradan",
+ soz:[["Hiçbir malzemeye de gerek yok","K6"]],
+ not:"Sırta vurma bölümü okulda oynanmamalıdır; tekerlemeli sayışma bölümü tek başına oynanabilir."},
+{id:"asik",ad:"Aşık",tur:"İkili",r:"i",ic:"bone",kisa:"Koyunun aşık kemikleriyle oynanan, dairedeki aşıklara isabet ettirme oyunu.",
+ kim:["K3"],oyuncu:"2 ya da 4 kişi",malz:"Koyunun ayağından çıkan aşık kemikleri",
+ adim:["Yere bir daire çizilir.","Dairenin ortasına aşıklar dizilir.","Belirli bir mesafeden aşık atılır.","Atılan aşık başka bir aşığa değerse o aşık atanın olur."],
+ tek:"Bu oyunun tekerlemesi yok.",
+ soz:[["Koyunların ayağından çıkan aşşık dediğimiz kemik vardı.","K3"]],
+ kazanc:"Anlatan bu oyunun Nevşehir'e özgü olduğunu düşünüyor."},
+{id:"bilye",ad:"Bilye (Misket)",tur:"İkili",r:"e",rs:["e","k"],ic:"marbles",kisa:"Dizili ya da dairedeki bilyeleri vurup kazanma oyunu; yöreye göre farklı oynanır.",
+ kim:["K6","K1","K2"],oyuncu:"Genellikle 2 kişi",malz:"Bilyeler (misketler)",
+ adim:["Birinci yol (K6): Bilyeler yan yana dizilir, “baş” ya da “son” denir. Belli bir çizgiden vurulur; vurulan bilyeler alınır.","İkinci yol (K6): Bilyeler bir dairenin içine konur. Baş parmak ile işaret parmağı arasına sıkıştırılan bilye hızla fırlatılarak daireden bilye çıkarılır. Çıkan bilyeler alınır; atılan bilye dairede kalırsa karşı taraf onu alır.","Trabzon'da (K1): Yere bir çukur kazılır ve misket çukura atılır; çukurdakine isabet ettiren kazanır."],
+ soz:[["Bizim buralarda \"yenmek\" denmez, \"ütmek\" denir.","K6"]],
+ kazanc:"Anlatana göre en parlak, kırılmamış bilyeler en değerlisiydi; kimin daha çok bilyesi varsa o “havalı” sayılırdı."},
+{id:"kolcak",ad:"Kolçak",tur:"Grup",r:"k",ic:"whip",kisa:"Örgü ipi savurup en yüksek sesi çıkarana dayalı bir güç yarışması.",
+ kim:["K2"],oyuncu:"Grup yarışması",malz:"Kendirden ip gibi örülmüş, ucu püsküllü bir kamçı",alan:"Dere kenarı",
+ adim:["İp havada üç dört kez sallanır.","Ardından hızla geriye doğru savrulur.","Püsküllü uç tabanca sesi gibi büyük bir ses çıkarır."],
+ bitis:"Sesi derede en çok yankılanan şampiyon olur.",
+ soz:[["Ona biz kolçak derdik.","K2"]],
+ kazanc:"Anlatana göre güce dayalı bir oyundur.",
+ not:"Okulda oynatılmaz; yöre geleneği olarak tanıtılır."},
+{id:"cikrik",ad:"Çıkrık",tur:"Grup",r:"k",ic:"wheel",kisa:"Çapraz kollu ağaç düzeneğe binen arkadaşı çevirme oyunu.",
+ kim:["K2"],oyuncu:"Grup",malz:"Gövdesi oyulmuş dik bir ağaç parçası, üzerine çapraz takılan kol",
+ adim:["Dik bir ağaç parçasının gövdesi hafifçe oyulur ve üzerine bir parça geçirilir.","Bunun üzerine haç işareti gibi çapraz bir kol çakılır.","Bir çocuk kolun üzerine biner, diğer grup onu çevirir."],
+ soz:[["Çevrilirdi, o da çok zevkli bir oyundu.","K2"]],
+ not:"Düzenek gerektirdiği için okulda oynatılmaz; yöre geleneği olarak tanıtılır."},
+{id:"sobe",ad:"Sobelemece",diger:"Saklambaç",tur:"Grup",r:"i",rs:["i","k","e"],ic:"hide",kisa:"Saklananları ebenin aradığı, en sevilen akşamüstü oyunlarından biri.",
+ kim:["K3","K1","K2","K5"],oyuncu:"Grup",malz:"Malzeme gerekmez",alan:"Akşamüstü, hava kararırken",
+ adim:["Oyuna başlarken tekerlemeyle sayışılır.","Diğer oyuncular saklanır, ebe onları bulmaya çalışır."],
+ tek:"Dama çıktık çalı kestik, dünyada yılan gördük, yılan bizim neyimiz olur, ihtiyarın temiz olur, küllük küpecik, sen dur sen çık.",
+ soz:[["Ya biraz daha böyle gizemli bir hal alırdı.","K5"]],
+ kazanc:"K3'ün en sevdiği oyun. K5'e göre hava kararırken oynanınca oyun daha gizemli olurdu."},
+{id:"sican",ad:"Ortada Sıçan",tur:"Takım",r:"e",ic:"middle",kisa:"Ortadakilerin vurulmaya çalışıldığı, kendi tarafına kaçmaya dayalı bir oyun.",
+ kim:["K5"],oyuncu:"Takım",malz:"Top",
+ adim:["Ortadaki oyuncular vurulmaya çalışılır.","Oyuncular kendi taraflarına kaçar."],
+ soz:[["Sonra bir de bir oyunumuz daha vardı ortada sıçan diye o da çok zevkliydi","K5"]],
+ not:"Oyunun kuralları ayrıntılı derlenemedi; bilen aile büyüklerinden öğrenilip eklenecektir."},
+{id:"saydirma",ad:"Top Saydırmaca",tur:"Grup",r:"k",ic:"bounce",kisa:"Küçük lastik topu yere sektirip kaçırmadan saydırma oyunu.",
+ kim:["K1"],oyuncu:"Grup",malz:"Küçük, yumuşak lastik top",
+ adim:["Top, basketboldaki gibi yere sektirilir ve her sekme sayılır.","Kim topu elinden kaçırmadan daha çok saydırırsa o kazanır."],
+ soz:[["kim işte topu kaçırmadan ne kadar saydırabiliyorsun","K1"]]},
+{id:"mih",ad:"Mıh Oyunu",diger:"Çivi oyunu",tur:"Grup",r:"i",ic:"nail",kisa:"Yumuşak toprağa saplanan büyük çivilerle rakibin mıhını devirme ya da toprak kapma oyunu.",
+ kim:["K8"],oyuncu:"2 kişiden 5–6 kişiye kadar",malz:"Herkese bir karış uzunluğunda, ucu sivri büyük bir demir mıh (çivi)",alan:"Yumuşak, nemli toprak; en güzeli yağmurdan sonraki günler. Yere büyükçe bir daire çizilir.",
+ adim:["Yumuşak, nemli bir toprak bulunur ve yere büyükçe bir daire çizilir.","Kura çekilir. Oyuncular sırayla ellerindeki mıhı dairenin içine saplamaya çalışır.","İlk oyuncu mıhı dik olarak toprağa saplar.","Sonraki oyuncu kendi mıhını atarken hem toprağa saplamaya hem de öncekinin mıhını devirmeye, yerinden sökmeye çalışır.","Mıhı toprağa saplanmayan ya da yan yatan oyuncu o el yanar ve sırasını kaybeder."],
+ bitis:"İki türlü oynanır. Birincisinde mıhın saplandığı yerden dairenin kenarına çizgi çekilerek “toprak alınır”; dairenin en çok yerini kapan kazanır. İkincisinde rakibin mıhını devirip kendi mıhını saplayabilen o turu alır.",
+ soz:[["Bazı yerlerde çivi oyunu da derler ama biz Kayseri'de hep \"mıh\" derdik.","K8"],["Bir çivi, bir parça toprak yeterdi eğlenmemize.","K8"]],
+ kazanc:"Anlatana göre oyun bilek gücü ve dikkat ister; el-göz uyumunu geliştirir, mesafe hesaplamayı, sıra beklemeyi ve kaybedince mızıkçılık etmemeyi öğretir. Mıhın eğri saplanıp saplanmadığı tartışılırsa kenarda bekleyen bir arkadaş hakemlik yapar; o da karar veremezse atış yeniden yapılır.",
+ not:"Okulda demir mıh yerine ucu sivri olmayan kazıklar ya da işaret çubukları kullanılmalıdır.",bak:"civi"},
+{id:"bezirgan",ad:"Aç Kapıyı Bezirgânbaşı",tur:"Takım",r:"e",ic:"gate",src:1,kisa:"İki oyuncunun kurduğu kapıdan kervan gibi geçilen, sonunda iki grubun çekiştiği şarkılı oyun.",
+ kim:["K5"],oyuncu:"Grup halinde, en az 8–10 çocuk",malz:"İsteğe bağlı bir halat",
+ adim:["Tekerlemeyle iki oyuncu seçilir. Bunlar bezirgânbaşı olur ve kendilerine birer ad verir (örneğin elma ile armut, balık ile kelebek).","Bezirgânbaşılar el ele tutuşarak bir kapı oluşturur.","Diğer oyuncular kervan gibi sıraya girer ve oyunun şarkısını söyleyerek kapının altından geçer.","Kapıcılar sona kalan oyuncuyu kollarının arasına alır ve sorar: “Balık mı, kelebek mi?” Oyuncu hangi adı söylerse o bezirgânbaşının arkasına geçer.","Bu, kervanın son oyuncusuna kadar sürer ve iki grup oluşur."],
+ bitis:"İkinci aşamada ortaya bir çizgi çekilir. İki grup halat tutarak ya da birbirine kenetlenerek çekişir. Çizgiyi geçen ya da halatı ilk bırakan grup kaybeder.",
+ soz:[["Bak mesela iyi ki sordun oyunlarımızın çoğu ekip oyunuymuş.","K5"]],
+ kaynak:"Oyunun adı K5'in görüşmesinde geçiyor, ancak kuralları anlatılmadı. Kurallar şu kaynaktan alınmıştır: "+HY+"."},
+{id:"bestas",ad:"Beş Taş",tur:"İkili",r:"e",rs:["e","k"],ic:"five",src:1,kisa:"Havaya atılan taşı yakalarken yerdeki taşları toplamaya dayalı, oturarak oynanan beceri oyunu.",
+ kim:["K5","K1"],oyuncu:"En az 2 oyuncu",malz:"Avuca sığacak büyüklükte 5 küçük taş",alan:"Gölgelik bir zemin; yaz sıcağında gölgede oynanır (K5)",
+ adim:["Sıra belirlemek için oyuncu beş taşı havaya atar ve elinin üstüyle tutar; en çok taşı elinin üstünde tutan başlar.","Birler: Taşlar yere bırakılır. Bir taş havaya atılır; o havadayken yerden bir taş alınır ve havadaki taş da yakalanır. Bu, yerde taş kalmayana kadar sürer.","İkiler, üçler ve dörtler: Aynı hareketle taşlar yerden ikişer, üçer ve dördü birden toplanır.","Tombah: Avuçtaki taşlar havaya atılan taş yakalanırken teker teker yere bırakılır; sonunda dört taş birden yerden alınır.","Köprü (dedeler): Parmaklarla bir köprü yapılır, havaya atılan taş yakalanana kadar yerdeki taşlar köprünün altından geçirilir."],
+ bitis:"Taşı yerden alamayan, elindeki taşı düşüren, başka bir taşa dokunan ya da havadaki taşı yakalayamayan oyuncunun sırası geçer. Sıra kendisine geldiğinde kaldığı etaptan devam eder. Tüm etapları önce bitiren kazanır.",
+ soz:[["O da o yaz günlerinin sıcağında da gölgelerde oynanan oyunlardı.","K5"]],
+ kaynak:"Kurallar görüşmelerde anlatılmadı; "+MEB+"ndaki “Beştaş” oyunundan özetlenmiştir (Millî Eğitim Bakanlığı, 2024)."},
+{id:"korebe",ad:"Körebe",tur:"Grup",r:"k",ic:"blind",src:1,kisa:"Gözü bağlı ebenin, sesleriyle yerini belli eden oyuncuları yakalamaya çalıştığı oyun.",
+ kim:["K1"],oyuncu:"En az 3 oyuncu; üst sınır yok",malz:"Mendil",alan:"Geniş alanda yere çizilen bir çemberle sınırlandırılabilir",
+ adim:["Sayışmayla bir ebe seçilir ve gözleri mendille bağlanır.","Diğer oyuncular çeşitli sesler çıkararak yerlerini ebeye belli eder; ebeye dokunup kaçabilirler.","Ebe oyunculardan birini yakalamaya çalışır. Yakaladığı oyuncu yeni ebe olur."],
+ bitis:"Amaç ebeye yakalanmamaktır. Oyunun sonunda hiç yakalanmayan oyuncu kazanır.",
+ soz:[["Takım bu da dediğim gibi şey körebe saklambaç.","K1"]],
+ kaynak:"Kurallar görüşmede anlatılmadı; "+MEB+"ndaki “Körebe” oyunundan alınmıştır (Millî Eğitim Bakanlığı, 2024)."},
+{id:"kosturmaca",ad:"Koşturmaca",diger:"Ebelemece, yakalamaca",tur:"Grup",r:"e",ic:"run",src:1,kisa:"Ebenin diğer oyuncuları kovalayıp dokunarak ebeyi değiştirdiği yakalama oyunu.",
+ kim:["K5"],oyuncu:"En az 2 oyuncu",malz:"Malzeme gerekmez",alan:"Yere çizilen büyük bir çemberin içi",
+ adim:["Sayışmayla bir ebe belirlenir.","Ebe diğer oyuncuları kovalar; oyuncular çizilen alanın dışına çıkamaz, çıkan ebe olur.","Ebe birine dokununca “Ebe!” ya da “Elim sende!” diye bağırır ve dokunduğu oyuncu yeni ebe olur."],
+ soz:[["Biz koşma oyunu yani birbirimizi yazı yakalama sobeleme oyunları vardı onları oynardık.","K5"]],
+ kaynak:"Kurallar görüşmede anlatılmadı; "+MEB+"ndaki “Ebelemece (Yakalamaca)” oyunundan alınmıştır (Millî Eğitim Bakanlığı, 2024)."},
+{id:"isimsehir",ad:"İsim Şehir",diger:"İsim Şehir Eşya",tur:"Grup",r:"e",ic:"paper",src:1,kisa:"Seçilen harfle başlayan isim, şehir, eşya gibi sözcükleri yazmaya dayalı kâğıt kalem oyunu.",
+ kim:["K6"],oyuncu:"En az 2 oyuncu",malz:"Kâğıt, kalem",alan:"Akşamları evde (K6)",
+ adim:["Kategoriler belirlenir: isim, şehir, eşya, bitki, hayvan, ülke gibi. Herkes kâğıdına bir tablo çizer.","Bir oyuncu içinden alfabeyi sayar, bir başkası “Dur!” der; denk gelen harf seçilir.","Herkes kâğıdını göstermeden her kategoriye o harfle başlayan bir sözcük yazar.","İlk bitiren “Bitti!” der ve diğerlerine kısa bir süre verir."],
+ bitis:"Her doğru sözcük 10 puandır; başkasıyla aynı sözcüğü yazanlar 5 puan, boş bırakılan 0 puan alır. Birkaç harfin sonunda en çok puanı toplayan kazanır.",
+ soz:[["İsim Şehir Eşya bizim için o zamanlar okuma yazmayı öğrendikten sonra, ilkokulda 3. 4. sınıftan itibaren liseye kadar oynadığımız bir oyundu","K6"]],
+ kazanc:"Anlatana göre bu oyun çocukların coğrafya bilgisini geliştirir ve hâlâ oynanmaktadır.",
+ kaynak:"Kurallar görüşmede anlatılmadı; "+MEB+"ndaki “İsim Şehir” oyunundan özetlenmiştir (Millî Eğitim Bakanlığı, 2024)."},
+{id:"deniz",ad:"Denizde Yüzme Oyunu",tur:"Grup",r:"k",ic:"wave",kisa:"Bahçeyi deniz sayıp hep birlikte yüzüyormuş gibi yapılan hayal oyunu.",ad_not:"Anlatan oyuna bir ad vermiyor; bu ad, oyunu tanıtmak için proje ekibi tarafından verilmiştir.",
+ kim:["K1"],oyuncu:"Mahallenin çocukları",malz:"Malzeme gerekmez",alan:"Kapının önü ya da bahçe",
+ adim:["Çocuklar kapının önünde ya da bahçede toplanır.","Bir çocuk “Burası deniz, hadi herkes yüzsün!” der.","Herkes yerde, denizde yüzüyormuş gibi yüzme hareketleri yapar."],
+ soz:[["Ondan sonra o burası deniz Hadi herkes yüzsün, yüzme hareketleri yapıyorduk","K1"],["Aslında denize yakınız denize yani beş altı yüz metreyiz ama çocuğuz ya gidemiyoruz.","K1"]],
+ kazanc:"K1'in en sevdiği oyun. Deniz yakında olduğu hâlde çocuklar her zaman gidemedikleri için denizi bahçeye taşırmış."},
+{id:"evcilik",ad:"Evcilik ve Okulculuk",tur:"Grup",r:"e",rs:["e","k"],ic:"house",kisa:"Kırık tabaklar ve çamurdan pastalarla ev ve okul canlandırma oyunu.",
+ kim:["K5","K1"],oyuncu:"Grup",malz:"Eski paspas, kırık tabak, sapı kopmuş fincan, çamur, bezden bebek",
+ adim:["Evde kırılan ya da atılan eşyalar toplanır ve oyunun “ev eşyası” olur.","Kap kacak yoksa topraktan çamur yapılıp tabak ve pasta yapılır.","En çok okul canlandırılır: Öğretmenin giyimi, saçı ve konuşması taklit edilir."],
+ soz:[["oyun oynamak için de böyle şimdiki gibi oyuncaklara da ihtiyaç duymazdık.","K5"],["evde bir şey yıkıldığı, kırıldığı zaman ve biz seviniyorduk ki oyuncak çıktı bize diye","K1"]]}
+];
+const OTH=[["Güreş","K1"],["Eşim kaybol","K3"]];
+
+const ICON={
+stand:'<ellipse class="g" cx="32" cy="55" rx="26" ry="4"/><rect class="a" x="9" y="27" width="10" height="28" rx="4"/><rect class="b" x="24" y="23" width="10" height="32" rx="4"/><rect class="a" x="39" y="27" width="10" height="28" rx="4"/><path class="s" d="M12 33v6M27 29v6M42 33v6" style="stroke-width:2;opacity:.5"/><ellipse class="d" cx="52" cy="12" rx="7" ry="5" transform="rotate(-18 52 12)"/><path class="sl" d="M36 18c4-4 6-5 9-5"/>',
+shards:'<ellipse class="g" cx="28" cy="55" rx="22" ry="4"/><ellipse cx="26" cy="54" rx="20" ry="4.5" class="sl"/><path class="a" d="M12 52l3-9 21 1 2 8z"/><path class="b" d="M15 43l4-8 15 1 2 7z"/><path class="a" d="M18 35l3-7 10 0 2 7z"/><path class="d" d="M22 28l3-6 4 1 1 5z"/><circle class="a" cx="50" cy="47" r="8"/><path class="s" d="M43 44c4 3 10 3 14 0" style="stroke:var(--card);stroke-width:2"/><path class="sl" d="M40 50h-6"/>',
+tower:'<ellipse class="g" cx="28" cy="56" rx="20" ry="4"/><rect class="a" x="13" y="47" width="30" height="8" rx="4"/><rect class="b" x="15" y="40" width="26" height="7" rx="3.5"/><rect class="a" x="17" y="33" width="22" height="7" rx="3.5"/><rect class="b" x="19" y="26" width="18" height="7" rx="3.5"/><rect class="a" x="21" y="19" width="14" height="7" rx="3.5"/><rect class="d" x="23" y="12" width="10" height="7" rx="3.5"/><circle class="d" cx="52" cy="22" r="7"/><path class="sl" d="M45 28c-3 4-5 6-8 8"/>',
+istop:'<ellipse class="g" cx="32" cy="57" rx="22" ry="3.5"/><circle class="a" cx="20" cy="20" r="11"/><path class="s" d="M10 16c6 4 14 4 20 0M12 28c5-4 11-4 16 0" style="stroke:var(--card);stroke-width:2"/><rect class="b" x="30" y="34" width="28" height="16" rx="8"/><path class="b" d="M36 49l-5 7 11-7z"/><circle class="d" cx="38" cy="42" r="2"/><circle class="d" cx="44" cy="42" r="2"/><circle class="d" cx="50" cy="42" r="2"/><path class="sl" d="M22 36v10"/>',
+court:'<rect class="b" x="6" y="16" width="52" height="36" rx="5"/><path class="s" d="M32 16v36"/><path class="s" d="M6 34h4M54 34h4" style="stroke-width:2"/><circle class="a" cx="21" cy="34" r="7"/><path class="s" d="M15 31c4 2 8 2 12 0" style="stroke:var(--card);stroke-width:1.8"/><circle class="d" cx="43" cy="26" r="3.5"/><circle class="d" cx="47" cy="40" r="3.5"/><circle class="d" cx="39" cy="45" r="3.5"/><path class="sl" d="M28 32l9-4"/>',
+middle:'<rect class="b" x="4" y="18" width="12" height="34" rx="4"/><rect class="b" x="48" y="18" width="12" height="34" rx="4"/><ellipse class="g" cx="32" cy="48" rx="12" ry="3"/><ellipse class="a" cx="32" cy="38" rx="10" ry="8"/><circle class="a" cx="25" cy="29" r="4"/><circle class="a" cx="39" cy="29" r="4"/><circle class="w" cx="28" cy="36" r="1.8"/><circle class="w" cx="36" cy="36" r="1.8"/><path class="s" d="M42 42c6 2 6 8 2 9" style="stroke:var(--c)"/><circle class="d" cx="10" cy="12" r="4"/><path class="sl" d="M14 14l10 10"/>',
+bounce:'<ellipse class="g" cx="32" cy="56" rx="20" ry="3.5"/><circle class="a" cx="22" cy="18" r="9"/><path class="s" d="M14 15c5 3 11 3 16 0" style="stroke:var(--card);stroke-width:2"/><path class="sl" d="M24 28c2 10 6 22 10 26c4-6 8-14 12-16"/><path class="s" d="M44 12v10M49 12v10M54 12v10M59 11l-18 12" style="stroke:var(--c)"/>',
+nail:'<path class="b" d="M4 56c6-14 50-14 56 0z"/><path class="sl" d="M18 46L32 42 46 46"/><rect class="d" x="12" y="14" width="12" height="5" rx="2.5"/><path class="a" d="M16.5 19h3v24l-1.5 4-1.5-4z"/><rect class="d" x="26" y="8" width="12" height="5" rx="2.5"/><path class="a" d="M30.5 13h3v26l-1.5 4-1.5-4z"/><rect class="d" x="40" y="14" width="12" height="5" rx="2.5"/><path class="a" d="M44.5 19h3v24l-1.5 4-1.5-4z"/>',
+caps:'<ellipse class="g" cx="28" cy="40" rx="24" ry="14"/><ellipse cx="28" cy="38" rx="22" ry="12" class="sl"/><g><circle class="a" cx="18" cy="36" r="6"/><circle class="b" cx="18" cy="36" r="3.5"/><circle class="a" cx="30" cy="32" r="6"/><circle class="b" cx="30" cy="32" r="3.5"/><circle class="a" cx="32" cy="44" r="6"/><circle class="b" cx="32" cy="44" r="3.5"/></g><ellipse class="d" cx="52" cy="16" rx="8" ry="5" transform="rotate(-12 52 16)"/><path class="sl" d="M44 22l-6 6"/>',
+jump:'<ellipse class="g" cx="32" cy="56" rx="26" ry="3.5"/><ellipse class="a" cx="22" cy="49" rx="9" ry="5"/><ellipse class="a" cx="42" cy="49" rx="9" ry="5"/><rect class="b" x="26" y="38" width="12" height="6" rx="3"/><rect class="d" x="27" y="32" width="10" height="6" rx="3"/><rect class="b" x="28" y="26" width="8" height="6" rx="3"/><path class="sl" d="M8 40C14 8 50 8 56 40"/><circle class="d" cx="32" cy="12" r="4"/>',
+line:'<rect class="d" x="4" y="14" width="8" height="42" rx="2"/><ellipse class="g" cx="34" cy="56" rx="26" ry="3"/><path class="a" d="M12 36c0-8 14-8 14 0v18h-4V42h-6v12h-4z"/><path class="b" d="M26 38c0-8 14-8 14 0v16h-4V44h-6v10h-4z"/><path class="a" d="M40 40c0-8 14-8 14 0v14h-4V46h-6v8h-4z"/><circle class="d" cx="50" cy="12" r="4"/><path class="sl" d="M48 17c-6 4-12 9-16 14"/>',
+stick:'<ellipse class="g" cx="32" cy="56" rx="24" ry="3.5"/><ellipse class="d" cx="40" cy="51" rx="11" ry="5"/><rect class="b" x="33" y="40" width="16" height="5" rx="2.5" transform="rotate(-14 41 42)"/><rect class="a" x="4" y="26" width="46" height="7" rx="3.5" transform="rotate(-32 27 30)"/><path class="sl" d="M50 34c4-6 6-12 6-18"/>',
+hands:'<path class="a" d="M14 40h30a6 6 0 016 6v2a6 6 0 01-6 6H18a4 4 0 01-4-4z"/><path class="s" d="M24 44v6M32 44v6M40 44v6" style="stroke:var(--d);stroke-width:2;opacity:.45"/><path class="b" d="M18 24h28a6 6 0 016 6v2a6 6 0 01-6 6H22a4 4 0 01-4-4z"/><path class="s" d="M28 28v6M36 28v6M44 28v6" style="stroke:var(--d);stroke-width:2;opacity:.45"/><rect class="d" x="10" y="8" width="18" height="9" rx="4.5"/><path class="w" d="M16 11h6v3h-6z" style="opacity:.6"/><path class="sl" d="M32 12h18"/>',
+bone:'<ellipse class="g" cx="32" cy="54" rx="22" ry="3.5"/><path class="a" d="M16 16c-8 0-10 9-4 12-6 3-4 12 4 12 3 0 5-2 7-4h18c2 2 4 4 7 4 8 0 10-9 4-12 6-3 4-12-4-12-3 0-5 2-7 4H23c-2-2-4-4-7-4z"/><path class="b" d="M25 23h14c3 0 5 2 5 5s-2 5-5 5H25c-3 0-5-2-5-5s2-5 5-5z"/><circle class="d" cx="32" cy="28" r="2.5"/>',
+marbles:'<ellipse class="g" cx="32" cy="54" rx="24" ry="4"/><circle class="a" cx="20" cy="40" r="11"/><path class="s" d="M12 38c5-6 12 2 18-4" style="stroke:var(--card);stroke-width:2;opacity:.8"/><circle class="w" cx="16" cy="35" r="2.5"/><circle class="b" cx="42" cy="42" r="9"/><path class="s" d="M35 44c4-4 9 2 14-3" style="stroke:var(--c);stroke-width:2"/><circle class="w" cx="39" cy="38" r="2"/><circle class="d" cx="40" cy="18" r="7"/><circle class="w" cx="37.5" cy="15.5" r="1.8"/><path class="sl" d="M34 22l-6 6"/>',
+whip:'<rect class="d" x="6" y="44" width="16" height="6" rx="3" transform="rotate(-30 14 47)"/><path class="s" d="M20 42c8-4 6-12 14-16s14 0 18-6" style="stroke:var(--c);stroke-width:4"/><path class="s" d="M22 38l3 2M28 32l3 2M36 26l2 3M44 24l1 3" style="stroke:var(--l);stroke-width:2"/><path class="d" d="M51 21l6-9 2 3-4 9z"/><path class="sl" d="M56 30c3 3 3 7 0 10M52 34c2 2 2 4 0 6"/>',
+wheel:'<ellipse class="g" cx="32" cy="57" rx="18" ry="3.5"/><rect class="d" x="28" y="24" width="8" height="32" rx="2"/><rect class="a" x="6" y="18" width="52" height="7" rx="3.5"/><circle class="b" cx="32" cy="21.5" r="6"/><circle class="d" cx="12" cy="11" r="4"/><path class="sl" d="M18 8c10-6 22-6 30 2l4 6"/>',
+hide:'<ellipse class="g" cx="32" cy="57" rx="22" ry="3.5"/><rect class="d" x="27" y="32" width="10" height="24" rx="3"/><circle class="a" cx="22" cy="24" r="12"/><circle class="b" cx="40" cy="20" r="12"/><circle class="a" cx="33" cy="12" r="9"/><circle class="w" cx="42" cy="42" r="3.5"/><circle class="w" cx="49" cy="42" r="3.5"/><circle class="d" cx="43" cy="42" r="1.6"/><circle class="d" cx="50" cy="42" r="1.6"/>',
+gate:'<ellipse class="g" cx="32" cy="57" rx="26" ry="3.5"/><path class="a" d="M10 56V30a6 6 0 0112 0v26h-5V32a1 1 0 00-2 0v24z"/><path class="b" d="M42 56V30a6 6 0 0112 0v26h-5V32a1 1 0 00-2 0v24z"/><path class="d" d="M16 22c4-12 28-12 32 0l-4 2c-4-8-20-8-24 0z"/><circle class="d" cx="32" cy="44" r="4"/><path class="d" d="M28 56l2-8h4l2 8z"/>',
+five:'<ellipse class="g" cx="32" cy="56" rx="24" ry="3.5"/><path class="b" d="M8 50c4-6 16-8 26-6 6 1 10 4 12 8H8z"/><circle class="a" cx="16" cy="46" r="5"/><circle class="a" cx="30" cy="48" r="5"/><circle class="d" cx="42" cy="47" r="4.5"/><circle class="a" cx="40" cy="14" r="5.5"/><path class="sl" d="M40 22v14"/><path class="s" d="M22 30c4-4 10-4 14 0" style="stroke:var(--c);stroke-width:3"/>',
+blind:'<circle class="b" cx="32" cy="26" r="16"/><rect class="a" x="13" y="20" width="38" height="9" rx="4.5"/><path class="a" d="M50 24l8-4-2 9z"/><path class="s" d="M24 36c4 3 12 3 16 0" style="stroke:var(--d)"/><path class="sl" d="M8 44c-2 4-2 8 0 12M56 44c2 4 2 8 0 12"/><ellipse class="g" cx="32" cy="57" rx="16" ry="3"/>',
+run:'<ellipse class="g" cx="32" cy="57" rx="26" ry="3.5"/><circle class="a" cx="18" cy="16" r="6"/><path class="s" d="M18 24l-2 14 8 8M16 30l-8 4M17 30l9-2M16 38l-6 10" style="stroke:var(--c);stroke-width:4"/><circle class="d" cx="46" cy="20" r="6"/><path class="s" d="M46 28l2 12-6 8M47 33l8 4M47 33l-9 1M48 40l6 10" style="stroke:var(--d);stroke-width:4"/><path class="sl" d="M28 18h8"/>',
+paper:'<rect class="b" x="12" y="8" width="34" height="46" rx="4" transform="rotate(-6 29 31)"/><path class="s" d="M18 20h20M18 28h20M18 36h14M28 16v34" style="stroke:var(--d);stroke-width:2;opacity:.55" transform="rotate(-6 29 31)"/><rect class="a" x="40" y="14" width="7" height="34" rx="2" transform="rotate(28 44 31)"/><path class="d" d="M38 47l6 3-5 4z"/>',
+wave:'<circle class="d" cx="48" cy="14" r="7"/><path class="b" d="M4 40c6-6 12-6 18 0s12 6 18 0 12-6 18 0v16H4z"/><path class="a" d="M4 48c6-5 12-5 18 0s12 5 18 0 12-5 18 0v8H4z"/><circle class="a" cx="24" cy="30" r="5"/><path class="s" d="M14 34c4-6 8-6 10-4M34 34c-4-6-8-6-10-4" style="stroke:var(--c);stroke-width:3.5"/>',
+house:'<ellipse class="g" cx="32" cy="55" rx="26" ry="3.5"/><path class="b" d="M6 46c0-4 52-4 52 0s-52 8-52 0z"/><path class="w" d="M48 42l6 2-4 4z" style="opacity:.9"/><path class="a" d="M16 22h24v12a12 12 0 01-24 0z"/><path class="s" d="M40 26c6 0 6 8 0 8" style="stroke:var(--c);stroke-width:3.5"/><path class="sl" d="M22 16c0-3 3-3 3-6M30 16c0-3 3-3 3-6"/>'};
+const UI={
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6.5 6.5-6.5s6.5 2.5 6.5 6.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16 13.6c3 .2 5.5 2.3 5.5 5.9"/>',
+box:'<path d="M3 7.5l9-4.5 9 4.5v9l-9 4.5-9-4.5z"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9"/>',
+pin:'<path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+quote:'<path d="M4 18v-5c0-4 2-7 6-8M14 18v-5c0-4 2-7 6-8" stroke-width="2.6"/><path d="M4 13h5v5H4zM14 13h5v5h-5z" fill="currentColor"/>',
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+warn:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',
+book:'<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19a2 2 0 012-2h13v4H6a2 2 0 01-2-2z"/>',
+x:'<path d="M6 6l12 12M18 6L6 18"/>',
+link:'<path d="M9 15l6-6M10 6l1-1a4 4 0 016 6l-1 1M14 18l-1 1a4 4 0 01-6-6l1-1"/>'};
+const ui=(k,w)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w||2}" stroke-linecap="round" stroke-linejoin="round">${UI[k]}</svg>`;
+const ill=k=>`<svg class="ill" viewBox="0 0 64 64" aria-hidden="true">${ICON[k]}</svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const regs=g=>g.rs||[g.r];
+const rname=r=>R[r].ad;
+const places=g=>[...new Set(g.kim.map(k=>PL[k]))];
+const st={r:"",t:"",q:""};
+const $=id=>document.getElementById(id);
+$("stats").innerHTML=[[8,"aile büyüğü"],[G.length,"oyun"],["4 il","ve Yörük kültürü"]].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("");
+$("regions").innerHTML=`<button class="chip" data-r="" aria-pressed="true">Tüm yöreler</button>`+Object.entries(R).map(([k,v])=>`<button class="chip ${k}" data-r="${k}" aria-pressed="false"><span class="dot"></span>${v.ad}</button>`).join("");
+$("types").innerHTML=["","Takım","Grup","İkili"].map(t=>`<button class="chip" data-t="${t}" aria-pressed="${t===""}">${t||"Tüm türler"}</button>`).join("");
+$("others").innerHTML=OTH.map(([a,b])=>`<span>${a} <small>· ${b}</small></span>`).join("");
+$("people").innerHTML=Object.entries(P).map(([k,v])=>`<div><b>${k}</b><span>${v}</span></div>`).join("");
+const norm=s=>s.toLocaleLowerCase("tr");
+function render(){
+  const q=norm(st.q.trim());
+  const list=G.filter(g=>(!st.r||regs(g).includes(st.r))&&(!st.t||g.tur===st.t)&&(!q||norm([g.ad,g.diger||"",g.kisa,g.malz,regs(g).map(rname).join(" "),places(g).join(" ")].join(" ")).includes(q)));
+  $("grid").innerHTML=list.map(g=>`<button class="card ${g.r}" data-id="${g.id}"><span class="art">${ill(g.ic)}<span class="tur">${g.tur} oyunu</span>${g.src?`<span class="tur src">Kaynaktan</span>`:""}</span><span class="cb"><h3>${esc(g.ad)}</h3><p>${esc(g.kisa)}</p><span class="foot"><span class="rg">${ui("pin")}${places(g).join(", ")}</span><span>${ui("users")}${esc(g.oyuncu.split(";")[0])}</span></span></span></button>`).join("");
+  $("empty").hidden=list.length>0;
+  $("count").textContent=list.length+" oyun gösteriliyor";
+}
+function info(cls,icon,title,text){return `<div class="box inf ${cls}">${ui(icon)}<div><b>${title}</b>${esc(text)}</div></div>`}
+function open(id,push){
+  const g=G.find(x=>x.id===id); if(!g) return;
+  const f=[["users","Oyuncu",g.oyuncu],["box","Malzeme",g.malz]].concat(g.alan?[["pin","Alan ve zaman",g.alan]]:[]);
+  const rh=g.tek&&!/hatırla|yok\./.test(g.tek);
+  $("dbody").className=g.r;
+  $("dbody").innerHTML=`<div class="dh">${ill(g.ic)}<div><div class="sub">${regs(g).map(r=>`<span class="pill ${r}">${rname(r)}</span>`).join("")}<span class="pill">${places(g).join(", ")}</span><span class="pill">${g.tur} oyunu</span></div><h2 id="dtitle">${esc(g.ad)}</h2>${g.diger?`<div class="alt">Diğer adı: ${esc(g.diger)}</div>`:""}</div><button class="x" id="close" aria-label="Kapat">${ui("x",2.4)}</button></div>
+  <div class="db"><p class="lead">${esc(g.kisa)}</p>${g.ad_not?`<p class="anote">${esc(g.ad_not)}</p>`:""}
+  <div class="facts">${f.map(([i,a,b])=>`<div><i>${ui(i)}</i><span><b>${a}</b>${esc(b)}</span></div>`).join("")}</div>
+  <h3>Nasıl oynanır?</h3><ol class="steps">${g.adim.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
+  ${g.bitis?`<h3>Oyun nasıl biter?</h3><p>${esc(g.bitis)}</p>`:""}
+  ${g.tek?(rh?`<div class="box rhyme"><b>Tekerleme</b>“${esc(g.tek)}”</div>`:info("meb","info","Tekerleme",g.tek)):""}
+  <h3>Anlatanların sözleri</h3>${g.soz.map(([s,k])=>`<blockquote class="box quote">${ui("quote",0)}“${esc(s)}”<cite>${k} · ${P[k]}</cite></blockquote>`).join("")}
+  ${g.kazanc?`<p>${esc(g.kazanc)}</p>`:""}
+  ${g.not?info("note","warn","Okulda oynarken",g.not):""}
+  ${g.kaynak?info("meb","book","Kuralların kaynağı",g.kaynak):""}${g.meb?info("meb","book","Karşılaştırma",g.meb):""}
+  ${g.bak?`<p class="rel"><button class="chip" data-id="${g.bak}">${ui("link")}Benzer oyun: ${esc(G.find(x=>x.id===g.bak).ad)}</button></p>`:""}
+  <h3>Kim anlattı?</h3><div class="who">${g.kim.map(k=>`<span><b>${k}</b>${P[k]}</span>`).join("")}</div></div>`;
+  const d=$("dlg"); if(!d.open) d.showModal(); d.scrollTop=0;
+  if(push!==false&&location.hash!=="#"+g.id) history.replaceState(null,"","#"+g.id);
+}
+function close(){const d=$("dlg"); if(d.open) d.close();}
+$("dlg").addEventListener("close",()=>{if(location.hash) history.replaceState(null,"",location.pathname+location.search);});
+$("dlg").addEventListener("click",e=>{if(e.target.closest("#close")||e.target===$("dlg")){close();return;} const b=e.target.closest("[data-id]"); if(b) open(b.dataset.id);});
+$("grid").addEventListener("click",e=>{const b=e.target.closest(".card"); if(b) open(b.dataset.id);});
+$("regions").addEventListener("click",e=>{const b=e.target.closest("[data-r]"); if(!b) return; st.r=b.dataset.r; $("regions").querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b)); render();});
+$("types").addEventListener("click",e=>{const b=e.target.closest("[data-t]"); if(!b) return; st.t=b.dataset.t; $("types").querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b)); render();});
+$("q").addEventListener("input",e=>{st.q=e.target.value; render();});
+function route(){const h=location.hash.slice(1); if(h&&G.some(g=>g.id===h)) open(h,false); else close();}
+window.addEventListener("hashchange",route);
+render(); route();
+
+const sc=$("scene");
+const SC=[["tower","dokuz kule",""],["stand","leviş","yel"],["istop","istop","pin"],["marbles","bilye","blu"],["stick","çelik çomak","yel"],["caps","gazoz kapağı",""]];
+function draw(){
+  const W=sc.clientWidth,H=sc.clientHeight; if(!W) return;
+  const n=W<520?3:W<760?5:6, items=SC.slice(0,n), cell=W/n, sz=Math.min(cell*.86,H*.66), base=H-30;
+  let s="",seed=7; const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  for(let i=0;i<70;i++) s+=`<circle cx="${(rnd()*W).toFixed(1)}" cy="${(rnd()*H).toFixed(1)}" r="${(rnd()*1.3+.4).toFixed(1)}" fill="#f4f1e8" opacity="${(rnd()*.12+.04).toFixed(2)}"/>`;
+  s+=`<path d="M0 ${base+6}H${W}" stroke="#f4f1e8" stroke-opacity=".22" stroke-width="2" stroke-dasharray="14 10"/>`;
+  items.forEach(([k,lab,cls],i)=>{const cx=cell*i+cell/2, lift=i%2?18:0;
+    s+=`<svg class="ill ${cls}" x="${cx-sz/2}" y="${base-sz-lift}" width="${sz}" height="${sz}" viewBox="0 0 64 64">${ICON[k]}</svg>`;
+    s+=`<text x="${cx}" y="${base+24}" fill="#f4f1e8" fill-opacity=".85" text-anchor="middle" font-family="Rubik,sans-serif" font-size="14">${lab}</text>`;});
+  sc.innerHTML=s;
+}
+const ro=new ResizeObserver(draw); ro.observe(sc);
+}
+</script>
+
+<script>
+if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});}
+</script>
 </body>
 </html>
