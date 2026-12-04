@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bahçeye Geri Dön</title>
+<meta name="description" content="Aile büyüklerimizin çocukken oynadığı, unutulmaya yüz tutan geleneksel oyunlar. TÜBİTAK 2204-A projesi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="hero band">
+  <div class="wrap">
+    <div>
+      <span class="prog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M7.5 15h9"/></svg>TÜBİTAK 2204-A Lise Öğrencileri Araştırma Projesi</span>
+      <h1>Bahçeye Geri Dön</h1>
+      <p>Aile büyüklerimizin çocukken sokakta oynadığı, bugün unutulmaya yüz tutan oyunlar. Bir oyun seç; kim anlattı, hangi yörede oynandı ve nasıl oynanır, hepsini öğren.</p>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="scene" aria-hidden="true"><svg id="scene"></svg></div>
+  </div>
+</header>
+
+<div class="tools band">
+  <div class="wrap">
+    <div class="seg" id="regions" role="group" aria-label="Yöre"></div>
+    <div class="seg" id="types" role="group" aria-label="Oyun türü"></div>
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Oyun, malzeme ya da yöre ara" aria-label="Ara"></label>
+  </div>
+</div>
+
+<main class="band">
+  <div class="wrap">
+    <p class="count" id="count"></p>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>Bu seçime uyan oyun yok. Filtreleri temizlemeyi dene.</div>
+    <section class="others">
+      <div>
+        <h2>Adı geçen diğer oyunlar</h2>
+        <p>Görüşmelerde adı geçen ama kuralları henüz derlenemeyen oyunlar. Bunları biliyorsan aile büyüklerine sor, birlikte oynayın.</p>
+      </div>
+      <div class="olist" id="others"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <h2>Bu oyunlar nereden geldi?</h2>
+      <p>Bu uygulama, Kayseri Özel AS Fen Lisesinde yürütülen “Bahçeye Geri Dön: Kaybolan Geleneksel Takım Oyunlarının Lise Öğrencilerinin Geleneksel Oyunlara Yönelik Tutumlarına Etkisi” adlı TÜBİTAK 2204-A projesinin ürünüdür.</p>
+      <p>Oyunlar, Kayseri'de yaşayan ve çocukluğunu Kayseri ile Türkiye'nin farklı yörelerinde geçirmiş 8 aile büyüğüyle yapılan görüşmelerden derlenmiştir. Kaynak kişilerin adları gizli tutulmuş, her biri K1–K8 koduyla gösterilmiştir. Tırnak içindeki sözler görüşme kayıtlarından olduğu gibi alınmıştır. Adı görüşmelerde geçen ama kuralları anlatılmayan oyunlar “Kaynaktan” etiketiyle gösterilmiş, kuralları belirtilen kaynaktan alınmıştır.</p>
+    </div>
+    <div>
+      <h2>Kaynak kişiler</h2>
+      <div class="ppl" id="people"></div>
+    </div>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dtitle"><div id="dbody"></div></dialog>
+
+<script src="js/script.js"></script>
+</body>
+</html>
